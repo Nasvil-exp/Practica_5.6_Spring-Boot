@@ -1,5 +1,8 @@
 package com.gallego.tienda.model;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -30,5 +33,16 @@ public class Role {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+        @ManyToMany(mappedBy = "roles")
+    private Set<AppUser> users = new HashSet<>();
+
+    public Set<AppUser> getUsers() {
+        return users;
+    }
+
+    public void setUsers(Set<AppUser> users) {
+        this.users = users;
     }
 }
