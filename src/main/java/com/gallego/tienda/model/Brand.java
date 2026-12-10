@@ -1,11 +1,16 @@
 package com.gallego.tienda.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
+
 
 @Entity
 public class Brand {
@@ -44,5 +49,16 @@ public class Brand {
 
     public void setCountry(String country) {
         this.country = country;
+    }
+
+        @OneToMany(mappedBy = "brand")
+    private List<Product> products = new ArrayList<>();
+
+        public List<Product> getProducts() {
+        return products;
+    }
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
     }
 }
